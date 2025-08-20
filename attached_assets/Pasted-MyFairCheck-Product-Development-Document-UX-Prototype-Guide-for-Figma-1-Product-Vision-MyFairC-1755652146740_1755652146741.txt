@@ -1,0 +1,311 @@
+MyFairCheck Product Development Document
+
+(UX Prototype Guide for Figma)
+
+1. Product Vision
+
+MyFairCheck transforms background checks from a blunt gatekeeper into a trust engine. The platform gives workers transparency, control, and portability over their records while giving employers error-free, compliant, and fair screening.
+
+The UX design should communicate trust, fairness, and clarity at every touchpoint.
+
+2. Core User Types
+
+Job Applicant (Worker)
+
+Wants transparency, control, and speed.
+
+Needs to dispute errors easily and carry a portable verified record across jobs.
+
+Employer (HR/Recruiter)
+
+Wants reliable, compliant checks without legal risk.
+
+Needs dashboards, audit trails, and indemnity reports.
+
+Reviewer (MyFairCheck Operations)
+
+Needs an efficient dashboard to verify ambiguous cases flagged by AI.
+
+Focus on speed, consistency, and audit logging.
+
+3. Key User Flows to Prototype
+A. Worker / Job Applicant
+
+Sign Up & Identity Verification
+→ Clean, mobile-first onboarding.
+→ Upload ID, consent forms.
+
+Dashboard Home
+→ Status of current check (e.g., "Pending Review," "Completed").
+→ Clear timeline of progress.
+
+Dispute an Error
+→ One-click “Dispute” button when flagged.
+→ Upload supporting documents.
+→ Track resolution time.
+
+MyFairPass (Reusable Profile)
+→ Shareable QR code / link with verified background check.
+→ “Clean-Slate by Default” badge.
+
+B. Employer / HR
+
+Employer Login & Dashboard
+→ Overview: number of checks, pending disputes, compliance alerts.
+→ Risk signals (e.g., "10 mismatches resolved before adverse action").
+
+Run a New Check
+→ Simple form: name, ID, role type.
+→ Choose workflow (rideshare, healthcare, delivery).
+
+Fairness Analytics
+→ Metrics: % error saves, avg. dispute resolution time, Clean-Slate suppressions.
+→ Downloadable compliance reports.
+
+C. Reviewer / Ops (Internal Tool)
+
+Review Queue
+→ Ambiguous matches flagged by AI appear here.
+→ Options: approve, reject, request clarification.
+
+Case History Log
+→ Audit trail: timestamps, reviewer ID, resolution outcome.
+
+4. Wireframe Structure for Figma
+
+Your UX prototype should map to these screens/pages:
+
+Landing Page (Public website)
+
+Tagline: “Background checks that work for people, not against them.”
+
+Buttons: “For Workers” | “For Employers.”
+
+Worker Flow
+
+Onboarding (ID upload + consent).
+
+Worker Dashboard (status + timeline).
+
+Dispute Form + Tracker.
+
+MyFairPass Profile (downloadable/QR).
+
+Employer Flow
+
+Employer Dashboard (overview + compliance alerts).
+
+New Check Form (role-specific workflows).
+
+Fairness Analytics Dashboard.
+
+Reviewer Flow (Internal)
+
+Review Queue.
+
+Case History Log.
+
+5. Design Principles
+
+Clarity: Use plain language (e.g., “Fix an error” not “Submit dispute”).
+
+Trust: Calm, professional color palette (blues/greens, minimal red unless alert).
+
+Speed: Always show progress indicators (e.g., “2 days left to resolution”).
+
+Fairness: Highlight “Clean-Slate Applied” badges on reports.
+
+6. Prototype Deliverables in Figma
+
+Low-fidelity wireframes for all core flows.
+
+Interactive click-through prototype for:
+
+Worker dispute process.
+
+Employer running a check + seeing analytics.
+
+Reviewer clearing a flagged record.
+
+Style guide (colors, typography, iconography).
+
+✅ This document is now your roadmap: hand it to a Figma designer, and they’ll know exactly which flows, dashboards, and components to build into the prototype.
+
+Would you like me to convert this into a visual UX storyboard (like a step-by-step sketch of each screen) so you can directly give it to your Figma designer, or keep it at this written-level blueprint?
+
+You said:
+what about the HR templates etc we spoke of...
+ChatGPT said:
+
+Got it — you’re right, we had spoken earlier about the HR workflow templates and how they should show up in the product. Let’s fold that into the Product Development Document so your Figma UX prototype also covers it.
+
+Here’s the expanded section on HR Templates / Marketplace:
+
+7. Workflow Marketplace & HR Templates
+
+One of MyFairCheck’s differentiators is a “copy a workflow” marketplace, where HR managers can adopt pre-built screening flows that are legally compliant and automatically updated as regulations change.
+
+a. What This Means in UX
+
+Employers can browse a catalog of role-specific templates (e.g., rideshare drivers, delivery workers, staffing, healthcare assistants).
+
+Each template spells out:
+
+Which checks are included (ID, criminal, driving record, reference, etc.).
+
+Which Clean-Slate protections apply.
+
+Estimated turnaround time and cost.
+
+Employers can “copy” a workflow with one click and adapt it.
+
+b. Prototype Screens to Build
+
+Marketplace Home
+
+Grid of templates (with role names + compliance badges).
+
+Filters (by industry, jurisdiction, check type).
+
+“Author” info if workflow comes from an employment lawyer (rev-share model).
+
+Workflow Detail Page
+
+Template overview: checks included, compliance notes, jurisdiction applicability.
+
+“Adopt This Workflow” button.
+
+Auto-update toggle (so changes in law are pushed to their workflow).
+
+Employer Workflow Dashboard
+
+List of adopted workflows.
+
+Edit/customize option (e.g., “Remove reference checks,” “Add drug screening”).
+
+Update alerts (e.g., “California Clean-Slate law update applied”).
+
+8. Why It Matters
+
+Employers save on legal costs by using pre-vetted playbooks.
+
+Lawyers or HR consultants can contribute workflows and get rev-share.
+
+MyFairCheck locks in stickiness, because once workflows are embedded in HR ops, switching vendors becomes costly.
+
+9. Visual / Figma Guidance
+
+Marketplace should feel like an “App Store for HR Screening.”
+
+Use cards for each workflow template with badges for:
+
+Fairness Certified
+
+Clean-Slate Compliant
+
+Auto-Updated
+
+Color code templates by industry (e.g., blue = healthcare, green = gig, orange = delivery).
+
+So now your UX prototype scope should include four pillars:
+
+Worker side (Dashboard, Disputes, MyFairPass).
+
+Employer side (Dashboards, Fairness Analytics).
+
+Reviewer side (Ops queue).
+
+Workflow Marketplace (HR Templates).
+
+👉 Do you want me to mock up a sample HR workflow template (e.g., “Rideshare Screening Flow”) with all the steps included, so your Figma designer can use it as the “demo” example inside the prototype? That way you’ll have something concrete to show investors and HR folks.
+
+You said:
+yes
+ChatGPT said:
+
+Perfect — here’s a sample HR workflow template you can drop right into your UX prototype (Figma). This will serve as the “demo” template in your Workflow Marketplace:
+
+Sample HR Workflow Template: Rideshare Screening Flow
+Template Overview
+
+Industry: Gig Economy (Rideshare / Delivery)
+
+Compliance: U.S. FCRA + State Clean-Slate Laws
+
+Author: Employment Lawyer (template auto-updates with law changes)
+
+Estimated Turnaround: 24–48 hours
+
+Cost per Report: $15
+
+Steps in the Workflow
+
+Identity Verification
+
+Driver’s License scan + selfie match
+
+Cross-check with DMV records
+
+Driving Record Check
+
+State DMV pull
+
+Filters for DUIs, suspensions, >3 moving violations in past 3 years
+
+Criminal Background Check
+
+County + federal court search
+
+Clean-Slate Suppression: sealed/expunged records excluded
+
+Juvenile/adult distinction applied
+
+Sex Offender Registry Search
+
+National database match
+
+Automatic disqualification if active listing
+
+Address History + ID Fraud Check
+
+Multi-source address verification
+
+Fraud signals flagged for human review
+
+Fairness Review (Human-in-the-Loop)
+
+Ambiguous or common-name matches routed to trained reviewer
+
+Disputes resolved in <72h SLA
+
+Employer Dashboard View
+
+Clear “Pass / Needs Review / Disqualified” status for each applicant.
+
+Audit Trail: Every decision logged + compliance check.
+
+Auto-Alerts: If laws in a state change (e.g., Clean-Slate expansion), the template updates itself.
+
+Worker Dashboard View
+
+Real-time tracker of screening progress (e.g., “DMV record pulled ✅”).
+
+MyFairPass Portable Profile: Worker can reuse verified status with other platforms.
+
+Instant Dispute Button with guaranteed 72h turnaround.
+
+Visual / UX Notes for Figma
+
+Marketplace card:
+
+Title: “Rideshare Screening Flow”
+
+Badge: ✅ Fairness Certified | ⚖️ Clean-Slate Compliant | 🔄 Auto-Updating
+
+Detail page mockup:
+
+Flowchart view of steps (ID → DMV → Criminal → Registry → Fairness Review).
+
+Sidebar with cost, turnaround time, and compliance notes.
+
+Adoption: One-click “Adopt This Workflow” button → instantly added to employer’s workflow dashboard.

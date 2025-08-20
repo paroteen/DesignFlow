@@ -1,0 +1,132 @@
+MyFairCheck Product Development Document
+
+(UX Prototype Guide for Figma)
+
+1. Product Vision
+
+MyFairCheck transforms background checks from a blunt gatekeeper into a trust engine. The platform gives workers transparency, control, and portability over their records while giving employers error-free, compliant, and fair screening.
+
+The UX design should communicate trust, fairness, and clarity at every touchpoint.
+
+2. Core User Types
+
+Job Applicant (Worker)
+
+Wants transparency, control, and speed.
+
+Needs to dispute errors easily and carry a portable verified record across jobs.
+
+Employer (HR/Recruiter)
+
+Wants reliable, compliant checks without legal risk.
+
+Needs dashboards, audit trails, and indemnity reports.
+
+Reviewer (MyFairCheck Operations)
+
+Needs an efficient dashboard to verify ambiguous cases flagged by AI.
+
+Focus on speed, consistency, and audit logging.
+
+3. Key User Flows to Prototype
+A. Worker / Job Applicant
+
+Sign Up & Identity Verification
+→ Clean, mobile-first onboarding.
+→ Upload ID, consent forms.
+
+Dashboard Home
+→ Status of current check (e.g., "Pending Review," "Completed").
+→ Clear timeline of progress.
+
+Dispute an Error
+→ One-click “Dispute” button when flagged.
+→ Upload supporting documents.
+→ Track resolution time.
+
+MyFairPass (Reusable Profile)
+→ Shareable QR code / link with verified background check.
+→ “Clean-Slate by Default” badge.
+
+B. Employer / HR
+
+Employer Login & Dashboard
+→ Overview: number of checks, pending disputes, compliance alerts.
+→ Risk signals (e.g., "10 mismatches resolved before adverse action").
+
+Run a New Check
+→ Simple form: name, ID, role type.
+→ Choose workflow (rideshare, healthcare, delivery).
+
+Fairness Analytics
+→ Metrics: % error saves, avg. dispute resolution time, Clean-Slate suppressions.
+→ Downloadable compliance reports.
+
+C. Reviewer / Ops (Internal Tool)
+
+Review Queue
+→ Ambiguous matches flagged by AI appear here.
+→ Options: approve, reject, request clarification.
+
+Case History Log
+→ Audit trail: timestamps, reviewer ID, resolution outcome.
+
+4. Wireframe Structure for Figma
+
+Your UX prototype should map to these screens/pages:
+
+Landing Page (Public website)
+
+Tagline: “Background checks that work for people, not against them.”
+
+Buttons: “For Workers” | “For Employers.”
+
+Worker Flow
+
+Onboarding (ID upload + consent).
+
+Worker Dashboard (status + timeline).
+
+Dispute Form + Tracker.
+
+MyFairPass Profile (downloadable/QR).
+
+Employer Flow
+
+Employer Dashboard (overview + compliance alerts).
+
+New Check Form (role-specific workflows).
+
+Fairness Analytics Dashboard.
+
+Reviewer Flow (Internal)
+
+Review Queue.
+
+Case History Log.
+
+5. Design Principles
+
+Clarity: Use plain language (e.g., “Fix an error” not “Submit dispute”).
+
+Trust: Calm, professional color palette (blues/greens, minimal red unless alert).
+
+Speed: Always show progress indicators (e.g., “2 days left to resolution”).
+
+Fairness: Highlight “Clean-Slate Applied” badges on reports.
+
+6. Prototype Deliverables in Figma
+
+Low-fidelity wireframes for all core flows.
+
+Interactive click-through prototype for:
+
+Worker dispute process.
+
+Employer running a check + seeing analytics.
+
+Reviewer clearing a flagged record.
+
+Style guide (colors, typography, iconography).
+
+✅ This document is now your roadmap: hand it to a Figma designer, and they’ll know exactly which flows, dashboards, and components to build into the prototype.
