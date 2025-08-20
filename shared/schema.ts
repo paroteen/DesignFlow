@@ -1,159 +1,164 @@
-import { text, integer, timestamp, boolean, serial, pgTable } from 'drizzle-orm/pg-core';
-import { createInsertSchema } from 'drizzle-zod';
-import { z } from 'zod';
+import { sql } from "drizzle-orm";
+import { pgTable, text, varchar, timestamp, integer, boolean, jsonb } from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod";
 
-// Users table
-export const users = pgTable('users', {
-  id: serial('id').primaryKey(),
-  userId: text('user_id').notNull().unique(),
-  email: text('email').notNull(),
-  userType: text('user_type').notNull(), // 'worker', 'employer', 'reviewer'
-  name: text('name').notNull(),
-  profileComplete: boolean('profile_complete').default(false),
-  createdAt: timestamp('created_at').defaultNow(),
+export const users = pgTable("users", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  username: text("username").notNull().unique(),
+  password: text("password").notNull(),
+  role: text("role").notNull().default("worker"), // worker, employer, reviewer
+  createdAt: timestamp("created_at").defaultNow(),
 });
 
-// Background checks table
-export const backgroundChecks = pgTable('background_checks', {
-  id: serial('id').primaryKey(),
-  checkId: text('check_id').notNull().unique(),
-  workerId: text('worker_id').notNull(),
-  employerId: text('employer_id').notNull(),
-  workflowType: text('workflow_type').notNull(), // 'rideshare', 'healthcare', 'delivery'
-  status: text('status').notNull(), // 'pending', 'in-progress', 'completed', 'disputed'
-  progressSteps: text('progress_steps').array().default([]),
-  completedSteps: text('completed_steps').array().default([]),
-  results: text('results'),
-  disputeId: text('dispute_id'),
-  createdAt: timestamp('created_at').defaultNow(),
-  completedAt: timestamp('completed_at'),
+export const workers = pgTable("workers", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id),
+  workerId: text("worker_id").notNull().unique(),
+  status: text("status").notNull().default("pending"), // pending, in_progress, completed, disputed
+  progress: integer("progress").default(0),
+  fairPassCode: text("fair_pass_code"),
+  cleanSlateApplied: boolean("clean_slate_applied").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-// Disputes table
-export const disputes = pgTable('disputes', {
-  id: serial('id').primaryKey(),
-  disputeId: text('dispute_id').notNull().unique(),
-  checkId: text('check_id').notNull(),
-  workerId: text('worker_id').notNull(),
-  status: text('status').notNull(), // 'pending', 'under-review', 'resolved'
-  description: text('description').notNull(),
-  supportingDocs: text('supporting_docs').array().default([]),
-  resolution: text('resolution'),
-  resolutionDate: timestamp('resolution_date'),
-  createdAt: timestamp('created_at').defaultNow(),
+export const employers = pgTable("employers", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id),
+  employerId: text("employer_id").notNull().unique(),
+  companyName: text("company_name").notNull(),
+  industry: text("industry"),
+  activeChecks: integer("active_checks").default(0),
+  errorSaveRate: integer("error_save_rate").default(0),
+  avgResolutionTime: integer("avg_resolution_time").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
 });
 
-// Workflow templates table
-export const workflowTemplates = pgTable('workflow_templates', {
-  id: serial('id').primaryKey(),
-  templateId: text('template_id').notNull().unique(),
-  name: text('name').notNull(),
-  industry: text('industry').notNull(),
-  description: text('description').notNull(),
-  steps: text('steps').array().notNull(),
-  cost: integer('cost').notNull(),
-  turnaroundTime: text('turnaround_time').notNull(),
-  badges: text('badges').array().default([]),
-  authorId: text('author_id'),
-  isActive: boolean('is_active').default(true),
-  adoptionCount: integer('adoption_count').default(0),
-  createdAt: timestamp('created_at').defaultNow(),
+export const backgroundChecks = pgTable("background_checks", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  checkId: text("check_id").notNull().unique(),
+  workerId: varchar("worker_id").references(() => workers.id),
+  employerId: varchar("employer_id").references(() => employers.id),
+  workflowType: text("workflow_type").notNull(), // rideshare, healthcare, delivery
+  status: text("status").notNull().default("pending"),
+  steps: jsonb("steps"), // array of check steps
+  completedSteps: integer("completed_steps").default(0),
+  totalSteps: integer("total_steps").default(5),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-// Employer workflows (adopted templates)
-export const employerWorkflows = pgTable('employer_workflows', {
-  id: serial('id').primaryKey(),
-  workflowId: text('workflow_id').notNull().unique(),
-  employerId: text('employer_id').notNull(),
-  templateId: text('template_id').notNull(),
-  customizations: text('customizations'),
-  isActive: boolean('is_active').default(true),
-  adoptedAt: timestamp('adopted_at').defaultNow(),
+export const disputes = pgTable("disputes", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  disputeId: text("dispute_id").notNull().unique(),
+  checkId: varchar("check_id").references(() => backgroundChecks.id),
+  workerId: varchar("worker_id").references(() => workers.id),
+  reason: text("reason").notNull(),
+  status: text("status").notNull().default("filed"), // filed, under_review, resolved
+  resolution: text("resolution"),
+  filedAt: timestamp("filed_at").defaultNow(),
+  resolvedAt: timestamp("resolved_at"),
 });
 
-// Analytics data
-export const analytics = pgTable('analytics', {
-  id: serial('id').primaryKey(),
-  date: text('date').notNull(),
-  totalChecks: integer('total_checks').default(0),
-  completedChecks: integer('completed_checks').default(0),
-  disputesFiled: integer('disputes_filed').default(0),
-  aiFalsePositives: integer('ai_false_positives').default(0),
-  averageResolutionTime: integer('average_resolution_time').default(0),
-  cleanSlateApplications: integer('clean_slate_applications').default(0),
-  region: text('region').default('US'),
-  category: text('category').default('all'),
+export const workflowTemplates = pgTable("workflow_templates", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  industry: text("industry").notNull(),
+  description: text("description"),
+  steps: jsonb("steps"),
+  estimatedTime: text("estimated_time"),
+  cost: integer("cost"), // in cents
+  authorId: text("author_id"),
+  badges: jsonb("badges"), // array of badge strings
+  adoptionCount: integer("adoption_count").default(0),
+  createdAt: timestamp("created_at").defaultNow(),
 });
 
-// MyFairPass profiles
-export const fairPassProfiles = pgTable('fair_pass_profiles', {
-  id: serial('id').primaryKey(),
-  profileId: text('profile_id').notNull().unique(),
-  workerId: text('worker_id').notNull(),
-  verifiedStatus: boolean('verified_status').default(false),
-  badges: text('badges').array().default([]),
-  qrCode: text('qr_code'),
-  shareableLink: text('shareable_link'),
-  expiryDate: timestamp('expiry_date'),
-  createdAt: timestamp('created_at').defaultNow(),
+export const reviewerCases = pgTable("reviewer_cases", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  caseId: text("case_id").notNull().unique(),
+  checkId: varchar("check_id").references(() => backgroundChecks.id),
+  reviewerId: text("reviewer_id"),
+  priority: text("priority").notNull().default("medium"), // low, medium, high
+  description: text("description").notNull(),
+  status: text("status").notNull().default("pending"), // pending, approved, rejected, info_requested
+  reviewedAt: timestamp("reviewed_at"),
+  createdAt: timestamp("created_at").defaultNow(),
 });
 
-// Review queue for operations
-export const reviewQueue = pgTable('review_queue', {
-  id: serial('id').primaryKey(),
-  queueId: text('queue_id').notNull().unique(),
-  checkId: text('check_id').notNull(),
-  flaggedReason: text('flagged_reason').notNull(),
-  priority: text('priority').default('medium'), // 'high', 'medium', 'low'
-  assignedReviewerId: text('assigned_reviewer_id'),
-  status: text('status').default('pending'), // 'pending', 'in-review', 'completed'
-  reviewNotes: text('review_notes'),
-  decision: text('decision'), // 'approve', 'reject', 'request-clarification'
-  createdAt: timestamp('created_at').defaultNow(),
-  reviewedAt: timestamp('reviewed_at'),
-});
-
-// Testimonials table
-export const testimonials = pgTable('testimonials', {
-  id: serial('id').primaryKey(),
-  testimonialId: text('testimonial_id').notNull().unique(),
-  userId: text('user_id').notNull(),
-  userType: text('user_type').notNull(), // 'worker', 'employer'
-  rating: integer('rating').notNull(), // 1-5 stars
-  title: text('title').notNull(),
-  content: text('content').notNull(),
-  company: text('company'),
-  jobTitle: text('job_title'),
-  isPublic: boolean('is_public').default(true),
-  isFeatured: boolean('is_featured').default(false),
-  createdAt: timestamp('created_at').defaultNow(),
+export const analytics = pgTable("analytics", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  date: timestamp("date").defaultNow(),
+  totalChecks: integer("total_checks").default(0),
+  disputesFiled: integer("disputes_filed").default(0),
+  aiFalsePositives: integer("ai_false_positives").default(0),
+  cleanSlateApplied: integer("clean_slate_applied").default(0),
+  identityChecks: integer("identity_checks").default(0),
+  criminalChecks: integer("criminal_checks").default(0),
+  drivingRecords: integer("driving_records").default(0),
+  referenceChecks: integer("reference_checks").default(0),
+  region: text("region"),
 });
 
 // Insert schemas
-export const insertUserSchema = createInsertSchema(users).omit({ id: true, createdAt: true });
-export const insertBackgroundCheckSchema = createInsertSchema(backgroundChecks).omit({ id: true, createdAt: true });
-export const insertDisputeSchema = createInsertSchema(disputes).omit({ id: true, createdAt: true });
-export const insertWorkflowTemplateSchema = createInsertSchema(workflowTemplates).omit({ id: true, createdAt: true });
-export const insertEmployerWorkflowSchema = createInsertSchema(employerWorkflows).omit({ id: true, adoptedAt: true });
-export const insertAnalyticsSchema = createInsertSchema(analytics).omit({ id: true });
-export const insertFairPassProfileSchema = createInsertSchema(fairPassProfiles).omit({ id: true, createdAt: true });
-export const insertReviewQueueSchema = createInsertSchema(reviewQueue).omit({ id: true, createdAt: true });
-export const insertTestimonialSchema = createInsertSchema(testimonials).omit({ id: true, createdAt: true });
+export const insertUserSchema = createInsertSchema(users).pick({
+  username: true,
+  password: true,
+  role: true,
+});
+
+export const insertWorkerSchema = createInsertSchema(workers).pick({
+  workerId: true,
+  status: true,
+  progress: true,
+});
+
+export const insertEmployerSchema = createInsertSchema(employers).pick({
+  employerId: true,
+  companyName: true,
+  industry: true,
+});
+
+export const insertBackgroundCheckSchema = createInsertSchema(backgroundChecks).pick({
+  checkId: true,
+  workflowType: true,
+  status: true,
+});
+
+export const insertDisputeSchema = createInsertSchema(disputes).pick({
+  disputeId: true,
+  reason: true,
+});
+
+export const insertWorkflowTemplateSchema = createInsertSchema(workflowTemplates).pick({
+  name: true,
+  industry: true,
+  description: true,
+  steps: true,
+  estimatedTime: true,
+  cost: true,
+});
+
+export const insertReviewerCaseSchema = createInsertSchema(reviewerCases).pick({
+  caseId: true,
+  priority: true,
+  description: true,
+});
 
 // Types
-export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
-export type BackgroundCheck = typeof backgroundChecks.$inferSelect;
+export type User = typeof users.$inferSelect;
+export type InsertWorker = z.infer<typeof insertWorkerSchema>;
+export type Worker = typeof workers.$inferSelect;
+export type InsertEmployer = z.infer<typeof insertEmployerSchema>;
+export type Employer = typeof employers.$inferSelect;
 export type InsertBackgroundCheck = z.infer<typeof insertBackgroundCheckSchema>;
-export type Dispute = typeof disputes.$inferSelect;
+export type BackgroundCheck = typeof backgroundChecks.$inferSelect;
 export type InsertDispute = z.infer<typeof insertDisputeSchema>;
-export type WorkflowTemplate = typeof workflowTemplates.$inferSelect;
+export type Dispute = typeof disputes.$inferSelect;
 export type InsertWorkflowTemplate = z.infer<typeof insertWorkflowTemplateSchema>;
-export type EmployerWorkflow = typeof employerWorkflows.$inferSelect;
-export type InsertEmployerWorkflow = z.infer<typeof insertEmployerWorkflowSchema>;
+export type WorkflowTemplate = typeof workflowTemplates.$inferSelect;
+export type InsertReviewerCase = z.infer<typeof insertReviewerCaseSchema>;
+export type ReviewerCase = typeof reviewerCases.$inferSelect;
 export type Analytics = typeof analytics.$inferSelect;
-export type InsertAnalytics = z.infer<typeof insertAnalyticsSchema>;
-export type FairPassProfile = typeof fairPassProfiles.$inferSelect;
-export type InsertFairPassProfile = z.infer<typeof insertFairPassProfileSchema>;
-export type ReviewQueue = typeof reviewQueue.$inferSelect;
-export type InsertReviewQueue = z.infer<typeof insertReviewQueueSchema>;
